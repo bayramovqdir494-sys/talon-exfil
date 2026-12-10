@@ -232,6 +232,23 @@ h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06e
 #rot{position:fixed;inset:0;z-index:60;background:#0b0e12;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-weight:700;letter-spacing:.2em}
 @media (max-width:760px){.mgrid{grid-template-columns:repeat(2,1fr)} .arm{flex-direction:column;height:84vh} .arm .list{flex:1;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))} .arm .det{flex:none} #menu .left{width:100%;background:linear-gradient(180deg,rgba(5,8,12,0) 30%,rgba(5,8,12,.85));justify-content:flex-end;padding-bottom:8vh;align-items:center} #menu .logo{text-align:center} .dailycard{display:none} .mcard{width:88vw;min-width:0;padding:14px} .mcard .ic{width:40px;height:40px}}
 @media (max-height:500px){.mnode{min-height:70px;padding:8px} .mcard{padding:12px} .brief{padding:14px 18px;gap:8px} .res{padding:12px 18px;gap:6px}}
+/* orientation-aware HUD for phones */
+@media (orientation:portrait) and (max-width:700px){ .arm{height:calc(100vh - 215px)!important;margin-top:84px} }
+@media (orientation:portrait) and (max-width:700px){
+ .objp{top:calc(max(12px,env(safe-area-inset-top)) + 38px);min-width:0;max-width:calc(100vw - 24px);padding:5px 16px}
+ .objp .o1{font-size:12px;letter-spacing:.14em}.objp .o2{font-size:20px}
+ .touch .ammo{top:calc(max(12px,env(safe-area-inset-top)) + 98px)}
+ #mini{top:calc(max(12px,env(safe-area-inset-top)) + 98px);width:96px;height:96px}
+ #feed{top:calc(max(12px,env(safe-area-inset-top)) + 98px + 104px);max-height:90px;overflow:hidden}
+ #feed div{font-size:12px}
+ #combo{top:30%}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #mini{top:calc(max(12px,env(safe-area-inset-top)) + 46px);width:88px;height:88px}
+ .objp{padding:5px 18px;min-width:200px}
+ #feed{right:auto;left:max(14px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 142px);align-items:flex-start;max-height:84px;overflow:hidden}
+ #feed div{font-size:12px;border-right:0;border-left:3px solid var(--gold2)}
+}
 </style>
 </head>
 <body>

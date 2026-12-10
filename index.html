@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Talon Exfil: Tactical Strike Ops</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23d4a017%22/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'BOps';src:url(fonts/BlackOpsOne-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Raj';src:url(fonts/Rajdhani-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Raj';src:url(fonts/Rajdhani-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--gold1:#fff1b8;--gold2:#ffc93c;--gold3:#b9770e;--panel:rgba(12,16,22,.82);--edge:rgba(255,205,90,.55);--blue:#53b6ff;--red:#ff4a3a;--green:#5dff8f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0e12;font-family:'Raj',system-ui,sans-serif;color:#eef2f6;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+.gold{background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 45%,var(--gold3) 55%,#ffd86b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metal{background:linear-gradient(180deg,#ffffff 0%,#cfd8e2 45%,#7d8a98 55%,#e7eef5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;font-family:'Raj';font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;color:#1b1203;padding:.75em 1.6em;font-size:clamp(15px,2.2vmin,22px);
+ background:linear-gradient(180deg,#fff3c4 0%,#ffcf4a 40%,#d99412 60%,#ffd76a 100%);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+ box-shadow:0 0 18px rgba(255,190,60,.35);transition:transform .15s, filter .15s;overflow:hidden}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 3.2s infinite}
+.btn.dark{color:#e8eef5;background:linear-gradient(180deg,#3a4552 0%,#1c232c 55%,#2a333e 100%);box-shadow:inset 0 0 0 1px rgba(255,210,110,.4)}
+.btn.dark::after{opacity:.25}
+.btn.green{background:linear-gradient(180deg,#d8ffe4 0%,#4fe089 45%,#1d9c51 60%,#6ff0a3 100%)}
+.btn.small{font-size:clamp(12px,1.7vmin,16px);padding:.55em 1.1em}
+.btn[disabled]{filter:grayscale(1) brightness(.6);pointer-events:none}
+@keyframes sweep{0%{left:-60%}45%{left:130%}100%{left:130%}}
+.panel{background:var(--panel);border:1px solid var(--edge);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.5),inset 0 0 30px rgba(255,200,80,.05);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);backdrop-filter:blur(6px)}
+.scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease, transform .35s ease;transform:scale(1.04)}
+.scr.show{opacity:1;pointer-events:auto;transform:none}
+.scrbg{background:radial-gradient(ellipse at center,rgba(6,10,16,.25),rgba(6,10,16,.78))}
+h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.sub{color:#9fb0c2;letter-spacing:.2em;font-weight:700;font-size:clamp(11px,1.6vmin,15px);text-transform:uppercase}
+/* splash */
+#splash{background:radial-gradient(ellipse at 50% 45%,#1d2a38 0%,#070a0e 70%);flex-direction:column;gap:2vmin;z-index:50}
+#splash .emblem{width:min(26vmin,190px);filter:drop-shadow(0 0 22px rgba(255,190,60,.55));animation:emb 1.4s cubic-bezier(.2,1.4,.4,1) both}
+#splash .logo{animation:lgo 1.1s .35s cubic-bezier(.2,1,.3,1) both}
+@keyframes emb{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes lgo{0%{letter-spacing:.8em;opacity:0;filter:blur(8px)}100%{opacity:1}}
+.logo{text-align:center;line-height:.9}
+.logo .l1{font-family:'BOps';font-size:clamp(44px,11vmin,128px);display:block;filter:drop-shadow(0 4px 0 #3a2603) drop-shadow(0 0 24px rgba(255,180,50,.45))}
+.logo .l2{font-family:'BOps';font-size:clamp(30px,7.4vmin,86px);display:block;margin-top:.05em;filter:drop-shadow(0 3px 0 #1a2129)}
+.logo .l3{display:block;margin-top:1.1vmin;font-weight:700;letter-spacing:.55em;font-size:clamp(11px,1.9vmin,19px);color:#ffd77a}
+#loadbar{width:min(60vw,460px);height:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,210,110,.35);margin-top:3vmin;overflow:hidden}
+#loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9770e,#ffe08a);box-shadow:0 0 12px #ffc93c;transition:width .25s}
+#loadtxt{font-size:13px;letter-spacing:.25em;color:#8fa1b4;text-transform:uppercase}
+#tapstart{animation:pulse 1.3s infinite}
+@keyframes pulse{50%{opacity:.45}}
+/* menu */
+#menu{justify-content:flex-start;align-items:stretch}
+#menu .left{display:flex;flex-direction:column;justify-content:center;gap:1.6vmin;padding:0 5vw;width:min(56vw,640px);background:linear-gradient(90deg,rgba(5,8,12,.85),rgba(5,8,12,0))}
+#menu .logo{text-align:left;margin-bottom:2vmin}
+#menu .btn{width:min(80%,340px)}
+#menu .btn.play{font-size:clamp(20px,3.4vmin,34px);padding:.6em 1.6em}
+.topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 18px 10px;pointer-events:none;z-index:20}
+.topbar>*{pointer-events:auto}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(10,14,20,.8);border:1px solid var(--edge);font-weight:700;font-size:clamp(14px,2vmin,20px);letter-spacing:.06em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.coin{width:1.1em;height:1.1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc93c 45%,#a8660a 80%);box-shadow:0 0 8px rgba(255,200,60,.6);display:inline-block;flex:none}
+.rank{display:flex;align-items:center;gap:10px}
+.rank .badge{width:38px;height:38px}
+.xpbar{width:120px;height:5px;background:rgba(255,255,255,.12);margin-top:3px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#3d8fff,#8fd0ff)}
+.iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(10,14,20,.8);border:1px solid var(--edge);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.iconbtn svg{width:24px;height:24px;fill:#ffd77a}
+.dailycard{position:fixed;right:3vw;bottom:4vh;width:min(320px,40vw);padding:14px 18px;cursor:pointer}
+.dailycard .t{font-family:'BOps';font-size:20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);margin-left:6px;animation:pulse 1s infinite}
+/* modes */
+.cards{display:flex;gap:2.4vmin;flex-wrap:wrap;justify-content:center;padding:0 3vw}
+.mcard{width:min(30vw,300px);min-width:220px;padding:22px 20px 18px;cursor:pointer;transition:transform .2s;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.mcard:hover{transform:translateY(-6px)}
+.mcard .ic{width:64px;height:64px}
+.mcard .ic svg{width:100%;height:100%;fill:url(#gg)}
+.mcard h3{font-family:'BOps';font-size:clamp(20px,3vmin,30px);letter-spacing:.04em}
+.mcard p{color:#a9b8c8;font-size:15px;line-height:1.25}
+.mcard .meta{margin-top:auto;font-weight:700;color:#ffd77a;letter-spacing:.08em}
+.mcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,200,80,.12),transparent 50%);pointer-events:none}
+.back{position:fixed;left:18px;bottom:max(18px,env(safe-area-inset-bottom))}
+/* campaign */
+.wrapc{display:flex;flex-direction:column;align-items:center;gap:2vmin;width:min(96vw,1100px)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{padding:10px 18px;font-weight:700;letter-spacing:.12em;cursor:pointer;background:rgba(10,14,20,.8);border:1px solid rgba(255,255,255,.12);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tab.on{border-color:var(--gold2);color:#ffd77a;box-shadow:inset 0 -3px 0 var(--gold2)}
+.tab.lock{opacity:.5}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vmin;width:100%}
+.mnode{padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s;min-height:96px}
+.mnode:hover{transform:scale(1.03)}
+.mnode .n{font-size:13px;color:#8fa1b4;letter-spacing:.2em;font-weight:700}
+.mnode .nm{font-family:'BOps';font-size:clamp(15px,2.2vmin,21px)}
+.mnode .ob{display:flex;align-items:center;gap:6px;color:#bcd;font-weight:700;font-size:13px;letter-spacing:.1em}
+.mnode .ob svg{width:16px;height:16px;fill:#ffd77a}
+.stars{display:flex;gap:3px}
+.stars svg{width:18px;height:18px}
+.mnode.locked{opacity:.38;pointer-events:none}
+.mnode.next{box-shadow:0 0 0 2px var(--gold2),0 0 24px rgba(255,200,60,.35)}
+/* brief */
+.brief{width:min(92vw,680px);padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.brief .row{display:flex;gap:18px;flex-wrap:wrap}
+.kv{background:rgba(255,255,255,.05);padding:8px 14px;border-left:3px solid var(--gold2)}
+.kv b{display:block;font-size:12px;color:#8fa1b4;letter-spacing:.2em}
+.kv span{font-size:19px;font-weight:700}
+/* armory */
+.arm{display:flex;gap:2vmin;width:min(96vw,1150px);height:min(78vh,640px)}
+.arm .list{flex:1.15;overflow-y:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;touch-action:pan-y}
+.item{padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);cursor:pointer;position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.item.sel{border-color:var(--gold2);box-shadow:0 0 16px rgba(255,200,60,.25)}
+.item .nm{font-weight:700;letter-spacing:.06em;font-size:15px}
+.item .pr{display:flex;align-items:center;gap:5px;font-weight:700;color:#ffd77a}
+.item .eq{position:absolute;top:6px;right:8px;font-size:11px;color:var(--green);letter-spacing:.15em;font-weight:700}
+.item .sw{width:100%;height:26px;margin:4px 0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.item.lockd .nm::after{content:' \1F512';font-size:0}
+.arm .det{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,rgba(12,16,22,.55),rgba(12,16,22,.9))}
+.statl{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.12em;color:#9fb0c2}
+.bar{height:8px;background:rgba(255,255,255,.08);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b9770e,#ffe08a)}
+.upg{display:flex;gap:6px}
+.upg i{width:28px;height:8px;background:rgba(255,255,255,.12)}
+.upg i.on{background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+/* daily */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;width:100%}
+.day{padding:10px 4px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-weight:700}
+.day.got{opacity:.45}
+.day.now{border-color:var(--gold2);box-shadow:0 0 18px rgba(255,200,60,.4)}
+.chal{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);padding:10px 14px}
+.chal .tx{flex:1;font-weight:700}
+.chal .pb{height:6px;background:rgba(255,255,255,.1);margin-top:4px}
+.chal .pb i{display:block;height:100%;background:var(--blue)}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud .tl{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+.hpw{width:clamp(170px,26vmin,280px)}
+.hpw .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:.18em;color:#cfe}
+.hpb{height:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.hpb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2ccf6f,#9dffbf);box-shadow:0 0 10px rgba(80,255,150,.6);transition:width .15s}
+.hpb i.low{background:linear-gradient(90deg,#e0302a,#ff8a6a)}
+.hpb b{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.5);transition:width .6s .1s}
+.objp{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 22px;text-align:center;min-width:240px}
+.objp .o1{font-weight:700;letter-spacing:.2em;font-size:clamp(13px,1.9vmin,17px);color:#ffd77a}
+.objp .o2{font-family:'BOps';font-size:clamp(18px,3vmin,30px)}
+.objp.exfil .o1{color:var(--green)}
+.objp .tm.warn{color:var(--red);animation:pulse .6s infinite}
+#mini{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(60px,calc(env(safe-area-inset-top) + 56px));width:clamp(110px,17vmin,170px);height:clamp(110px,17vmin,170px);border:1px solid var(--edge);background:rgba(6,10,14,.6);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#pauseBtn{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));pointer-events:auto}
+#hudCoins{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 54px);top:max(10px,env(safe-area-inset-top))}
+.ammo{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));text-align:left}
+.ammo .wn{font-weight:700;letter-spacing:.2em;font-size:13px;color:#ffd77a}
+.ammo .ac{font-family:'BOps';font-size:clamp(28px,5vmin,46px);line-height:1}
+.ammo .ac small{font-size:.5em;color:#9fb0c2}
+.ammo .rl{color:var(--red);font-weight:700;letter-spacing:.2em;animation:pulse .5s infinite}
+.touch .ammo{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 58px)}
+#feed{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(60px,env(safe-area-inset-top) + 56px) + clamp(118px,18vmin,180px));display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#feed div{background:rgba(8,12,16,.75);padding:3px 10px;font-weight:700;font-size:14px;letter-spacing:.08em;border-right:3px solid var(--gold2);animation:fin .25s}
+@keyframes fin{from{transform:translateX(30px);opacity:0}}
+#combo{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-family:'BOps';font-size:clamp(22px,4.4vmin,44px);opacity:0}
+#combo.pop{animation:cpop 1.1s}
+@keyframes cpop{0%{opacity:0;transform:translateX(-50%) scale(1.8)}15%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
+#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+#toast div{font-weight:700;letter-spacing:.2em;font-size:clamp(14px,2.3vmin,22px);padding:6px 18px;background:rgba(8,12,16,.78);border-top:2px solid;border-bottom:2px solid;animation:tst 2.2s forwards}
+@keyframes tst{0%{opacity:0;transform:scaleX(.3)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+#dmg{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+#dmg span{position:absolute;font-family:'BOps';font-size:20px;color:#fff;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.8);animation:dn .8s forwards;white-space:nowrap}
+#dmg span.c{color:#ffcf4a;font-size:26px}
+@keyframes dn{0%{transform:translate(-50%,0) scale(1.4);opacity:1}100%{transform:translate(-50%,-50px) scale(.9);opacity:0}}
+#ind{position:fixed;inset:0;pointer-events:none;z-index:9}
+.mk{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:13px;letter-spacing:.15em;text-shadow:0 1px 3px #000}
+.mk .d{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;background:rgba(0,0,0,.45);transform:rotate(45deg)}
+.mk .d svg{width:18px;height:18px;fill:currentColor;transform:rotate(-45deg)}
+.mk .pb{width:44px;height:4px;background:rgba(0,0,0,.5)}
+.mk .pb i{display:block;height:100%;background:currentColor}
+.mk.off .d{border-radius:50%}
+.mk .ar{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid currentColor}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:8;box-shadow:inset 0 0 160px rgba(255,0,0,0);transition:box-shadow .2s}
+#hurt{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(200,0,0,.55))}
+#xh{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;z-index:11;display:none}
+#xh svg{width:100%;height:100%}
+#hm{position:fixed;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;z-index:12;opacity:0}
+#hm.on{animation:hmk .2s}
+#hm.kill svg{stroke:#ff4a3a}
+@keyframes hmk{0%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(1)}}
+/* touch controls */
+#touch{position:fixed;inset:0;pointer-events:none;z-index:12}
+.stick{position:absolute;width:clamp(120px,22vmin,170px);height:clamp(120px,22vmin,170px);border-radius:50%;border:2px solid rgba(255,255,255,.28);background:radial-gradient(circle,rgba(255,255,255,.08),rgba(0,0,0,.25));transform:translate(-50%,-50%)}
+.stick i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fb0c2 60%,#566);opacity:.85;box-shadow:0 0 14px rgba(0,0,0,.5)}
+#stickR{border-color:rgba(255,120,90,.45)}
+#stickR i{background:radial-gradient(circle at 35% 30%,#ffd9cf,#ff6a4a 60%,#7a2010)}
+.tb{position:absolute;width:clamp(54px,9.5vmin,74px);height:clamp(54px,9.5vmin,74px);border-radius:50%;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,20,.62);border:2px solid rgba(255,210,110,.5);font-weight:700;font-size:11px;letter-spacing:.1em;color:#ffd77a}
+.tb svg{width:46%;height:46%;fill:#ffd77a}
+.tb.act{transform:scale(.9);background:rgba(255,200,80,.25)}
+.tb .cnt{position:absolute;top:-4px;right:-4px;background:#ffc93c;color:#1b1203;border-radius:10px;padding:0 6px;font-size:12px}
+.tb.ready{box-shadow:0 0 18px #ffc93c;animation:pulse 1s infinite}
+.tb .cd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.6) var(--p,0%),transparent 0)}
+/* desktop ability bar */
+.abil{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.ab{width:62px;height:62px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,20,.7);border:1px solid var(--edge);font-weight:700;font-size:11px;letter-spacing:.1em;color:#cfd9e3;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.ab svg{width:26px;height:26px;fill:#ffd77a}
+.ab .k{position:absolute;top:2px;left:5px;font-size:11px;color:#8fa1b4}
+@media (pointer:coarse){.ab .k{display:none}}
+.touchdev .ab .k{display:none}
+.ab .cnt{position:absolute;top:2px;right:5px;color:#ffd77a}
+.ab .cd{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7) var(--p,0%),transparent 0)}
+.ab.ready{box-shadow:inset 0 0 0 2px #ffc93c,0 0 18px rgba(255,200,60,.6)}
+.touch .abil{display:none}
+/* overlays */
+#card{position:fixed;left:0;right:0;top:34%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:14;opacity:0}
+#card.on{animation:card 3.2s forwards}
+#card .c1{font-weight:700;letter-spacing:.5em;color:#ffd77a;font-size:clamp(12px,2vmin,18px)}
+#card .c2{font-family:'BOps';font-size:clamp(34px,8vmin,84px)}
+#card .c3{font-weight:700;letter-spacing:.3em;font-size:clamp(13px,2.2vmin,20px);background:rgba(0,0,0,.55);padding:4px 18px;margin-top:6px}
+#card .line{height:2px;width:0;background:linear-gradient(90deg,transparent,#ffc93c,transparent);animation:ln 1s .2s forwards}
+@keyframes ln{to{width:min(70vw,640px)}}
+@keyframes card{0%{opacity:0;transform:translateY(20px)}10%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.res{width:min(92vw,560px);padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.bigstars{display:flex;gap:14px;margin:4px 0}
+.bigstars svg{width:clamp(48px,9vmin,74px);height:clamp(48px,9vmin,74px);opacity:.25;transform:scale(.6);transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+.bigstars svg.on{opacity:1;transform:scale(1);filter:drop-shadow(0 0 12px #ffc93c)}
+.reslist{width:100%;display:flex;flex-direction:column;gap:6px}
+.reslist div{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.1em;padding:6px 12px;background:rgba(255,255,255,.05)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ad{display:inline-flex;align-items:center;gap:6px}
+.ad::before{content:'';width:16px;height:12px;background:#1b1203;clip-path:polygon(0 0,70% 0,70% 30%,100% 10%,100% 90%,70% 70%,70% 100%,0 100%)}
+.btn.dark.ad::before{background:#ffd77a}
+.set{width:min(92vw,520px);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.set label{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.12em}
+.set input[type=range]{width:55%;accent-color:#ffc93c}
+.seg{display:flex;gap:4px}
+.seg span{padding:5px 10px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-size:13px}
+.seg span.on{border-color:var(--gold2);color:#ffd77a}
+#err{position:fixed;left:10px;bottom:10px;right:10px;color:#f88;font:12px monospace;display:none;z-index:99;white-space:pre-wrap}
+#rot{position:fixed;inset:0;z-index:60;background:#0b0e12;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-weight:700;letter-spacing:.2em}
+@media (max-width:760px){.mgrid{grid-template-columns:repeat(2,1fr)} .arm{flex-direction:column;height:84vh} .arm .list{flex:1;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))} .arm .det{flex:none} #menu .left{width:100%;background:linear-gradient(180deg,rgba(5,8,12,0) 30%,rgba(5,8,12,.85));justify-content:flex-end;padding-bottom:8vh;align-items:center} #menu .logo{text-align:center} .dailycard{display:none} .mcard{width:88vw;min-width:0;padding:14px} .mcard .ic{width:40px;height:40px}}
+@media (max-height:500px){.mnode{min-height:70px;padding:8px} .mcard{padding:12px} .brief{padding:14px 18px;gap:8px} .res{padding:12px 18px;gap:6px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc93c"/><stop offset=".55" stop-color="#b9770e"/><stop offset="1" stop-color="#ffd86b"/></linearGradient>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M11 2h2v5h-2zM11 17h2v5h-2zM2 11h5v2H2zM17 11h5v2h-5zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="i-bomb" viewBox="0 0 24 24"><path d="M10 6a8 8 0 1 0 6.9 4l1.6-1.6-2.9-2.9L14 7.1A8 8 0 0 0 10 6zm8-4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 19c0-4 3-7 7-7s7 3 7 7z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2h2v20H5zM8 3h11l-3 4.5 3 4.5H8z"/></symbol>
+<symbol id="i-tank" viewBox="0 0 24 24"><path d="M3 15h18l-2 5H5zM6 10h9l2 4H5zM13 10l1-2h8v2h-7z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18l-6.4 3.4 1.2-7.2L1.6 9.1l7.2-1z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1l9 4v6c0 6-4 10.5-9 12C7 21.5 3 17 3 11V5z"/></symbol>
+<symbol id="i-gren" viewBox="0 0 24 24"><path d="M10 2h4v3h-4zM8 6h8l1 2a7 7 0 1 1-10 0z"/></symbol>
+<symbol id="i-roll" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-8.5 6H1l4-5 4 5H6.6A6.5 6.5 0 1 0 12 5.5z"/></symbol>
+<symbol id="i-jet" viewBox="0 0 24 24"><path d="M12 1l2 8 8 4v2l-8-2-1 6 3 2v1l-4-1-4 1v-1l3-2-1-6-8 2v-2l8-4z"/></symbol>
+<symbol id="i-reload" viewBox="0 0 24 24"><path d="M12 4V1L7 5l5 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v12H5V10zm2 0h6V7a3 3 0 0 0-6 0z"/></symbol>
+<symbol id="i-heli" viewBox="0 0 24 24"><path d="M2 4h20v2h-9v2h1c4 0 7 2.5 7 5.5S18 18 15 18h-1l1 2h3v2H7v-2h3l1-2H9a3 3 0 0 1-3-3v-1L1 12V9l5 1.5C7 9 9 8 11 8V6H2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 1h2v3h6V1h2v3h4v18H3V4h4zm-2 8v11h14V9z"/></symbol>
+<symbol id="i-gun" viewBox="0 0 24 24"><path d="M2 8h15l1-2h2v2h2v3h-6l-1 2h-3l-1 2H8l-1 5H3l1-6H2z"/></symbol>
+<symbol id="emblem" viewBox="0 0 200 200"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".48" stop-color="#ffc93c"/><stop offset=".52" stop-color="#a7650a"/><stop offset="1" stop-color="#ffd86b"/></linearGradient><linearGradient id="es" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef3"/><stop offset=".5" stop-color="#6d7884"/><stop offset="1" stop-color="#c9d2dc"/></linearGradient></defs>
+<path d="M100 6l84 30v54c0 52-36 90-84 104C52 180 16 142 16 90V36z" fill="#11161d" stroke="url(#es)" stroke-width="6"/>
+<path d="M100 20l70 25v45c0 44-30 76-70 89-40-13-70-45-70-89V45z" fill="none" stroke="url(#eg)" stroke-width="3"/>
+<path d="M56 64c22 6 34 24 36 48l-14-8c-2-16-10-28-22-40zm32-10c16 10 22 30 18 56l-10-10c2-18-2-32-8-46zm36 2c8 14 8 34-2 56l-6-12c6-14 8-28 8-44zM70 120c18 4 40 4 60 0l-8 22c-14 4-30 4-44 0z" fill="url(#eg)"/>
+<path d="M100 150l-14-6h28z" fill="url(#eg)"/></symbol>
+</defs></svg>
+
+<div id="splash" class="scr show">
+  <svg class="emblem" viewBox="0 0 200 200"><use href="#emblem"/></svg>
+  <div class="logo"><span class="l1 gold">TALON</span><span class="l2 metal">EXFIL</span><span class="l3">TACTICAL STRIKE OPS</span></div>
+  <div id="loadbar"><i></i></div><div id="loadtxt">Loading</div>
+</div>
+
+<div id="menu" class="scr">
+  <div class="left">
+    <div class="logo"><span class="l1 gold" style="font-size:clamp(40px,9vmin,96px)">TALON</span><span class="l2 metal" style="font-size:clamp(28px,6vmin,64px)">EXFIL</span><span class="l3">TACTICAL STRIKE OPS</span></div>
+    <button class="btn play" id="bPlay">DEPLOY</button>
+    <button class="btn dark" id="bArmory">ARMORY</button>
+    <button class="btn dark" id="bDaily">DAILY REWARDS<span id="dailyDot" class="dot hide"></span></button>
+  </div>
+  <div class="dailycard panel" id="dailyOpCard"><div class="sub">Today's special op</div><div class="t gold" id="dOpName">DAILY OP</div><div id="dOpMod" style="color:#a9b8c8;font-weight:700"></div></div>
+</div>
+
+<div class="topbar hide" id="topbar">
+  <div class="rank chip"><svg class="badge" viewBox="0 0 24 24"><use href="#i-shield" fill="url(#gg)"/></svg><div><div id="rkName" style="font-size:15px">RECRUIT</div><div class="xpbar"><i id="rkXp"></i></div></div></div>
+  <div style="display:flex;gap:10px;align-items:center"><div class="chip"><span class="coin"></span><span id="coinTxt">0</span></div><div class="iconbtn" id="bSettings"><svg><use href="#i-gear"/></svg></div></div>
+</div>
+
+<div id="modes" class="scr scrbg">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:3vmin">
+    <h2 class="title gold">SELECT OPERATION</h2>
+    <div class="cards">
+      <div class="mcard panel" id="mCamp"><div class="ic"><svg><use href="#i-heli"/></svg></div><h3 class="metal">CAMPAIGN</h3><p>24 missions across 3 theaters. Complete the objective, then race to the extraction chopper.</p><div class="meta" id="mCampMeta"></div></div>
+      <div class="mcard panel" id="mSurv"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3 class="metal">LAST STAND</h3><p>Your chopper is down. Hold the crash site against endless enemy waves.</p><div class="meta" id="mSurvMeta"></div></div>
+      <div class="mcard panel" id="mDaily"><div class="ic"><svg><use href="#i-cal"/></svg></div><h3 class="metal">DAILY OP</h3><p>A new special mission every day with a twist. Double rewards on first clear.</p><div class="meta" id="mDailyMeta"></div></div>
+    </div>
+  </div>
+  <button class="btn dark small back" data-back="menu">BACK</button>
+</div>
+
+<div id="campaign" class="scr scrbg">
+  <div class="wrapc">
+    <h2 class="title gold" id="thName">PORT KESSEL</h2><div class="sub" id="thSub"></div>
+    <div class="tabs" id="thTabs"></div>
+    <div class="mgrid" id="mGrid"></div>
+  </div>
+  <button class="btn dark small back" data-back="modes">BACK</button>
+</div>
+
+<div id="brief" class="scr scrbg">
+  <div class="brief panel">
+    <div class="sub" id="bfTheater">PORT KESSEL</div>
+    <h2 class="title gold" id="bfName">DEAD CALM</h2>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.15em;color:#ffd77a"><svg style="width:22px;height:22px;fill:#ffd77a"><use id="bfIcon" href="#i-cross"/></svg><span id="bfObj">ELIMINATION</span></div>
+    <p id="bfText" style="color:#c9d4df;font-size:17px;line-height:1.3"></p>
+    <div class="row"><div class="kv"><b>REWARD</b><span id="bfReward"></span></div><div class="kv"><b>PAR TIME</b><span id="bfPar"></span></div><div class="kv"><b>LOADOUT</b><span id="bfLoad"></span></div></div>
+    <div class="row" style="color:#9fb0c2;font-weight:700;font-size:14px;letter-spacing:.08em"><span>★ EXTRACT</span><span>★ BEAT PAR TIME</span><span>★ EXTRACT WITH 50%+ HEALTH, NO REVIVE</span></div>
+    <div class="btnrow" style="justify-content:flex-start;margin-top:6px"><button class="btn" id="bfGo">DEPLOY</button><button class="btn dark" id="bfArm">ARMORY</button><button class="btn dark" data-back="campaign" id="bfBack">BACK</button></div>
+  </div>
+</div>
+
+<div id="armory" class="scr scrbg">
+  <div style="display:flex;flex-direction:column;gap:1.6vmin;align-items:center">
+    <div class="tabs" id="armTabs"><div class="tab on" data-t="w">WEAPONS</div><div class="tab" data-t="s">OPERATORS</div><div class="tab" data-t="t">TRACERS</div></div>
+    <div class="arm">
+      <div class="list panel" id="armList"></div>
+      <div class="det panel" id="armDet"></div>
+    </div>
+  </div>
+  <button class="btn dark small back" id="armBack">BACK</button>
+</div>
+
+<div id="daily" class="scr scrbg">
+  <div class="set panel" style="width:min(94vw,720px)">
+    <h2 class="title gold">DAILY REWARDS</h2>
+    <div class="days" id="days"></div>
+    <div class="btnrow"><button class="btn" id="bClaim">CLAIM</button><button class="btn dark ad" id="bAdCoins">FREE 150</button></div>
+    <div class="sub" style="margin-top:6px">DAILY CHALLENGES</div>
+    <div id="chals" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+  <button class="btn dark small back" data-back="menu">BACK</button>
+</div>
+
+<div id="settings" class="scr scrbg">
+  <div class="set panel">
+    <h2 class="title gold">SETTINGS</h2>
+    <label>GRAPHICS<div class="seg" id="sQual"><span data-v="auto">AUTO</span><span data-v="low">LOW</span><span data-v="medium">MED</span><span data-v="high">HIGH</span></div></label>
+    <label>SOUND<input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
+    <label>MUSIC<input type="range" id="sMus" min="0" max="1" step="0.05"></label>
+    <label>SCREEN SHAKE<div class="seg" id="sShake"><span data-v="1">ON</span><span data-v="0">OFF</span></div></label>
+    <label>AIM ASSIST<div class="seg" id="sAim"><span data-v="1">ON</span><span data-v="0">OFF</span></div></label>
+    <div class="btnrow"><button class="btn dark small" id="bCredits">CREDITS</button><button class="btn small" id="bSetBack">DONE</button></div>
+  </div>
+</div>
+
+<div id="credits" class="scr scrbg">
+  <div class="set panel" style="max-height:80vh;overflow:auto;touch-action:pan-y">
+    <h2 class="title gold">CREDITS</h2>
+    <div id="credList" style="font-size:14px;color:#c9d4df;line-height:1.45"></div>
+    <button class="btn small" data-back="settings">BACK</button>
+  </div>
+</div>
+
+<div id="hud" class="hide">
+  <div class="tl">
+    <div class="hpw"><div class="lbl"><span>HEALTH</span><span id="hpTxt">100</span></div><div class="hpb"><b id="hpLag"></b><i id="hpBar"></i></div></div>
+  </div>
+  <div class="objp panel" id="objp"><div class="o1" id="o1">ELIMINATE</div><div class="o2"><span id="o2">8 LEFT</span> <span class="tm" id="oTm"></span></div></div>
+  <canvas id="mini" width="170" height="170"></canvas>
+  <div class="chip" id="hudCoins"><span class="coin"></span><span id="hudCoinTxt">0</span></div>
+  <div class="iconbtn" id="pauseBtn"><svg><use href="#i-pause"/></svg></div>
+  <div class="ammo"><div class="wn" id="wName">M4 CARBINE</div><div class="ac" id="ammoTxt">30 <small>/ 30</small></div><div class="rl hide" id="rlTxt">RELOADING</div></div>
+  <div class="abil"><div class="ab" id="abG"><span class="k">G</span><span class="cnt" id="abGc">3</span><svg><use href="#i-gren"/></svg>NADE<div class="cd"></div></div><div class="ab" id="abR"><span class="k">SPACE</span><svg><use href="#i-roll"/></svg>ROLL<div class="cd"></div></div><div class="ab" id="abS"><span class="k">Q</span><svg><use href="#i-jet"/></svg>STRIKE<div class="cd"></div></div></div>
+  <div id="feed"></div><div id="combo" class="gold"></div><div id="toast"></div>
+</div>
+<div id="ind"></div><div id="dmg"></div><div id="vig"></div><div id="hurt"></div>
+<div id="xh"><svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="2"><circle cx="17" cy="17" r="9" stroke-opacity=".8"/><path d="M17 2v8M17 24v8M2 17h8M24 17h8" stroke="#ffd77a"/></svg></div>
+<div id="hm"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3"><path d="M5 5l6 6M25 5l-6 6M5 25l6-6M25 25l-6-6"/></svg></div>
+<div id="touch" class="hide">
+  <div class="stick" id="stickL"><i></i></div><div class="stick" id="stickR"><i></i></div>
+  <div class="tb" id="tbG"><svg><use href="#i-gren"/></svg><span class="cnt" id="tbGc">3</span><div class="cd"></div></div>
+  <div class="tb" id="tbR"><svg><use href="#i-roll"/></svg><div class="cd"></div></div>
+  <div class="tb" id="tbS"><svg><use href="#i-jet"/></svg><div class="cd"></div></div>
+  <div class="tb" id="tbL"><svg><use href="#i-reload"/></svg></div>
+</div>
+<div id="card"><div class="c1" id="cd1">OPERATION</div><div class="c2 gold" id="cd2">DEAD CALM</div><div class="line"></div><div class="c3" id="cd3">ELIMINATION</div></div>
+
+<div id="pause" class="scr scrbg"><div class="res panel"><h2 class="title gold">PAUSED</h2><div class="btnrow" style="flex-direction:column;align-items:stretch;width:min(300px,80vw)"><button class="btn" id="bResume">RESUME</button><button class="btn dark" id="bRestart">RESTART</button><button class="btn dark" id="bPSet">SETTINGS</button><button class="btn dark" id="bQuit">QUIT MISSION</button></div></div></div>
+
+<div id="result" class="scr scrbg"><div class="res panel">
+  <div class="sub" id="rsSub">MISSION COMPLETE</div><h2 class="title gold" id="rsTitle">EXTRACTED</h2>
+  <div class="bigstars" id="rsStars"><svg viewBox="0 0 24 24"><use href="#i-star" fill="url(#gg)"/></svg><svg viewBox="0 0 24 24"><use href="#i-star" fill="url(#gg)"/></svg><svg viewBox="0 0 24 24"><use href="#i-star" fill="url(#gg)"/></svg></div>
+  <div class="reslist" id="rsList"></div>
+  <div class="btnrow"><button class="btn ad" id="rsDouble">DOUBLE REWARD</button></div>
+  <div class="btnrow"><button class="btn" id="rsNext">NEXT MISSION</button><button class="btn dark" id="rsRetry">RETRY</button><button class="btn dark" id="rsMenu">MENU</button></div>
+</div></div>
+
+<div id="fail" class="scr scrbg"><div class="res panel">
+  <div class="sub" id="flSub">MISSION FAILED</div><h2 class="title" style="color:#ff6a5a" id="flTitle">K.I.A.</h2>
+  <p id="flText" style="color:#c9d4df"></p>
+  <div class="btnrow"><button class="btn green ad" id="flRevive">REVIVE</button></div>
+  <div class="reslist" id="flList"></div>
+  <div class="btnrow"><button class="btn" id="flRetry">RETRY</button><button class="btn dark" id="flArm">ARMORY</button><button class="btn dark" id="flMenu">MENU</button></div>
+</div></div>
+
+<div id="err"></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

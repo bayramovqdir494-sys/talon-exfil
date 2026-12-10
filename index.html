@@ -258,6 +258,7 @@ h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06e
 #rot .t1{font-family:'BOps';font-size:26px;letter-spacing:.06em;background:linear-gradient(180deg,#fff3c4,#ffc93c 55%,#b8862a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #rot .t2{font-weight:700;letter-spacing:.16em;font-size:13px;color:#9fb0c2}
 #rot .t3{font-weight:600;font-size:15px;letter-spacing:.02em;word-spacing:.1em;color:#cfd9e3;font-family:system-ui,sans-serif}
+#tbP.on,#abP.on{background:rgba(255,200,80,.3);box-shadow:0 0 16px rgba(255,200,80,.6)}
 #stickR.act{border-color:rgba(255,160,120,.9);box-shadow:0 0 22px rgba(255,90,60,.55)}
 </style>
 </head>
@@ -273,7 +274,7 @@ h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06e
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18l-6.4 3.4 1.2-7.2L1.6 9.1l7.2-1z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1l9 4v6c0 6-4 10.5-9 12C7 21.5 3 17 3 11V5z"/></symbol>
 <symbol id="i-gren" viewBox="0 0 24 24"><path d="M10 2h4v3h-4zM8 6h8l1 2a7 7 0 1 1-10 0z"/></symbol>
-<symbol id="i-roll" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-8.5 6H1l4-5 4 5H6.6A6.5 6.5 0 1 0 12 5.5z"/></symbol>
+<symbol id="i-prone" viewBox="0 0 24 24"><path d="M19 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM2 16.5h9.5l3.2-3.4 1.6 1.4-2 2.1H22v2.4H2z"/></symbol><symbol id="i-roll" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-8.5 6H1l4-5 4 5H6.6A6.5 6.5 0 1 0 12 5.5z"/></symbol>
 <symbol id="i-jet" viewBox="0 0 24 24"><path d="M12 1l2 8 8 4v2l-8-2-1 6 3 2v1l-4-1-4 1v-1l3-2-1-6-8 2v-2l8-4z"/></symbol>
 <symbol id="i-reload" viewBox="0 0 24 24"><path d="M12 4V1L7 5l5 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
@@ -394,7 +395,7 @@ h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06e
   <div class="chip" id="hudCoins"><span class="coin"></span><span id="hudCoinTxt">0</span></div>
   <div class="iconbtn" id="pauseBtn"><svg><use href="#i-pause"/></svg></div>
   <div class="ammo"><div class="wn" id="wName">M4 CARBINE</div><div class="ac" id="ammoTxt">30 <small>/ 30</small></div><div class="rl hide" id="rlTxt">RELOADING</div></div>
-  <div class="abil"><div class="ab" id="abG"><span class="k">G</span><span class="cnt" id="abGc">3</span><svg><use href="#i-gren"/></svg>NADE<div class="cd"></div></div><div class="ab" id="abR"><span class="k">SPACE</span><svg><use href="#i-roll"/></svg>ROLL<div class="cd"></div></div><div class="ab" id="abS"><span class="k">Q</span><svg><use href="#i-jet"/></svg>STRIKE<div class="cd"></div></div></div>
+  <div class="abil"><div class="ab" id="abG"><span class="k">G</span><span class="cnt" id="abGc">3</span><svg><use href="#i-gren"/></svg>NADE<div class="cd"></div></div><div class="ab" id="abP"><span class="k">C</span><svg><use href="#i-prone"/></svg>PRONE</div><div class="ab" id="abR"><span class="k">SPACE</span><svg><use href="#i-roll"/></svg>ROLL<div class="cd"></div></div><div class="ab" id="abS"><span class="k">Q</span><svg><use href="#i-jet"/></svg>STRIKE<div class="cd"></div></div></div>
   <div id="feed"></div><div id="combo" class="gold"></div><div id="toast"></div>
 </div>
 <div id="ind"></div><div id="dmg"></div><div id="vig"></div><div id="hurt"></div>
@@ -406,6 +407,7 @@ h2.title{font-family:'BOps';font-size:clamp(26px,5vmin,54px);letter-spacing:.06e
   <div class="tb" id="tbG"><svg><use href="#i-gren"/></svg><span class="cnt" id="tbGc">3</span><div class="cd"></div></div>
   <div class="tb" id="tbR"><svg><use href="#i-roll"/></svg><div class="cd"></div></div>
   <div class="tb" id="tbS"><svg><use href="#i-jet"/></svg><div class="cd"></div></div>
+  <div class="tb" id="tbP"><svg><use href="#i-prone"/></svg></div>
   <div class="tb" id="tbL"><svg><use href="#i-reload"/></svg></div>
 </div>
 <div id="card"><div class="c1" id="cd1">OPERATION</div><div class="c2 gold" id="cd2">DEAD CALM</div><div class="line"></div><div class="c3" id="cd3">ELIMINATION</div></div>

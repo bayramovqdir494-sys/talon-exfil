@@ -323,5 +323,35 @@
   "title": "three.js engine",
   "author": "three.js authors",
   "licence": "MIT"
+ },
+ {
+  "title": "MDR (bullpup rifle model)",
+  "author": "austincford (poly.pizza)",
+  "licence": "CC-BY 3.0",
+  "link": "https://poly.pizza/m/DdK4yHu7fi"
+ },
+ {
+  "title": "M21 EBR (marksman rifle model)",
+  "author": "austincford (poly.pizza)",
+  "licence": "CC-BY 3.0",
+  "link": "https://poly.pizza/m/iZPuYSKNrm"
+ },
+ {
+  "title": "Mp5 (SMG model)",
+  "author": "AdamKokrito (poly.pizza)",
+  "licence": "CC-BY 3.0",
+  "link": "https://poly.pizza/m/q73J0Y8eko"
+ },
+ {
+  "title": "Pistol West - Free 3D Model By Pichuliru",
+  "author": "Pichuliru",
+  "licence": "CC0 1.0",
+  "link": "https://poly.pizza/u/Pichuliru"
+ },
+ {
+  "title": "Rifle West - Free 3D Model By Pichuliru (used as M27 auto rifle)",
+  "author": "Pichuliru",
+  "licence": "CC0 1.0",
+  "link": "https://poly.pizza/u/Pichuliru"
  }
 ]

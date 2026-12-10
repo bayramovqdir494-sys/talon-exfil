@@ -51,3 +51,8 @@
 - **Weapon sound effects** — OpenGameArt contributors — CC0 — 
 - **Black Ops One, Rajdhani fonts** — James Grieshaber / Indian Type Foundry — SIL OFL 1.1 — 
 - **three.js engine** — three.js authors — MIT — 
+- **MDR (bullpup rifle model)** — austincford (poly.pizza) — CC-BY 3.0 — https://poly.pizza/m/DdK4yHu7fi
+- **M21 EBR (marksman rifle model)** — austincford (poly.pizza) — CC-BY 3.0 — https://poly.pizza/m/iZPuYSKNrm
+- **Mp5 (SMG model)** — AdamKokrito (poly.pizza) — CC-BY 3.0 — https://poly.pizza/m/q73J0Y8eko
+- **Pistol West - Free 3D Model By Pichuliru** — Pichuliru — CC0 1.0 — https://poly.pizza/u/Pichuliru
+- **Rifle West - Free 3D Model By Pichuliru (used as M27 auto rifle)** — Pichuliru — CC0 1.0 — https://poly.pizza/u/Pichuliru

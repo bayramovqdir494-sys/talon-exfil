@@ -1,15 +1,27 @@
 [
  {
-  "title": "SWAT - Free 3D Model By Quaternius",
-  "author": "",
-  "licence": "CC0 1.0",
-  "link": ""
+  "title": "Soldier (Vanguard) rigged character with Idle/Walk/Run animations",
+  "author": "Mixamo (Adobe), distributed with the three.js examples",
+  "licence": "Mixamo licence (royalty-free use in games)",
+  "link": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf"
  },
  {
-  "title": "Soldier - Free 3D Model By Quaternius",
-  "author": "",
-  "licence": "CC-BY 3.0",
-  "link": ""
+  "title": "Michelle rigged character (captured agent)",
+  "author": "Mixamo (Adobe), distributed with the three.js examples",
+  "licence": "Mixamo licence (royalty-free use in games)",
+  "link": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf"
+ },
+ {
+  "title": "PBR textures: Concrete Floor Worn 001, Asphalt 02, Snow 02, Aerial Beach 01",
+  "author": "Poly Haven",
+  "licence": "CC0",
+  "link": "https://polyhaven.com/textures"
+ },
+ {
+  "title": "HDRI: Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "author": "Poly Haven (Greg Zaal, Jarod Guest)",
+  "licence": "CC0",
+  "link": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
  },
  {
   "title": "Assault Rifle West - Free 3D Model By Pichuliru",
@@ -296,11 +308,6 @@
   "author": "Quaternius",
   "licence": "CC0",
   "link": "https://poly.pizza/m/8MVBwVyqQA"
- },
- {
-  "title": "Ground textures (concrete, asphalt, sand)",
-  "author": "Poly Haven",
-  "licence": "CC0"
  },
  {
   "title": "Weapon sound effects",

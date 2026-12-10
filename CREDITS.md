@@ -1,0 +1,53 @@
+# Talon Exfil — asset credits
+
+- **Soldier (Vanguard) rigged character with Idle/Walk/Run animations** — Mixamo (Adobe), distributed with the three.js examples — Mixamo licence (royalty-free use in games) — https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+- **Michelle rigged character (captured agent)** — Mixamo (Adobe), distributed with the three.js examples — Mixamo licence (royalty-free use in games) — https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+- **PBR textures: Concrete Floor Worn 001, Asphalt 02, Snow 02, Aerial Beach 01** — Poly Haven — CC0 — https://polyhaven.com/textures
+- **HDRI: Kloofendal 48d Partly Cloudy (Pure Sky)** — Poly Haven (Greg Zaal, Jarod Guest) — CC0 — https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+- **Assault Rifle West - Free 3D Model By Pichuliru** —  — CC0 1.0 — 
+- **Rifle Assault East - Free 3D Model By Pichuliru** —  — CC0 1.0 — 
+- **AKM - Free 3D Model By J-Toastie** —  — CC-BY 3.0 — 
+- **Smg West - Free 3D Model By Pichuliru** —  — CC0 1.0 — 
+- **Shotgun Pump West - Free 3D Model By Pichuliru** —  — CC0 1.0 — 
+- **Sniper Material East - Free 3D Model By Pichuliru** —  — CC0 1.0 — 
+- **Sack Trench - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Sack Trench Small - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Barrel - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Exploding Barrel - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Crate - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Crate - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Shipping Container - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Container Red - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Container Green - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Container Small - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Big Building - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Building - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Town House - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Bomb - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Goal Flag - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Tank - Free 3D Model By Quaternius** —  — CC0 1.0 — 
+- **Helicopter** — Zsky — CC-BY 3.0 — https://poly.pizza/m/hG2Qr0A3zR
+- **Humvee** — madtrollstudio — CC-BY 3.0 — https://poly.pizza/m/Ebryot9iKM
+- **Jeep** — Zsky — CC-BY 3.0 — https://poly.pizza/m/AcSdGGrgYP
+- **Missile Turret** — Zsky — CC-BY 3.0 — https://poly.pizza/m/RqnAj5N9fL
+- **Guard Tower** — Quaternius — CC0 — https://poly.pizza/m/sbaM8I229r
+- **Military Tent** — KolosStudios — CC-BY 3.0 — https://poly.pizza/m/vQANVbSE0v
+- **Satellite Dish** — Kenney — CC0 — https://poly.pizza/m/IDRrztoAMB
+- **Generator** — KolosStudios — CC-BY 3.0 — https://poly.pizza/m/K58RQ63qR5
+- **Radio tower** — Poly by Google — CC-BY 3.0 — https://poly.pizza/m/eWEYV9ppUjv
+- **Palm Tree** — Quaternius — CC0 — https://poly.pizza/m/A6cKJYFsIb
+- **Palm Tree** — Quaternius — CC0 — https://poly.pizza/m/DsrrAYmucG
+- **Rock** — Quaternius — CC0 — https://poly.pizza/m/RtLRqYjfMs
+- **Rock Large** — Quaternius — CC0 — https://poly.pizza/m/54jZKTAt5p
+- **Pine Trees** — Quaternius — CC0 — https://poly.pizza/m/oYtDty0fR6
+- **Metal Fence** — Quaternius — CC0 — https://poly.pizza/m/qWKhREFj7H
+- **Barrier Large** — Quaternius — CC0 — https://poly.pizza/m/gLbBiYwt7l
+- **Barrier Single** — Quaternius — CC0 — https://poly.pizza/m/wCUxgt2jSP
+- **Stone Wall** — Quaternius — CC0 — https://poly.pizza/m/tdeAOh3LQV
+- **Street Light** — Quaternius — CC0 — https://poly.pizza/m/nFwrlcLvM5
+- **Bush** — Quaternius — CC0 — https://poly.pizza/m/ooG6CkLyE8
+- **Bazooka** — CreativeTrio — CC0 — https://poly.pizza/m/eJNzLpBsEt
+- **Exploding Barrel Spill** — Quaternius — CC0 — https://poly.pizza/m/8MVBwVyqQA
+- **Weapon sound effects** — OpenGameArt contributors — CC0 — 
+- **Black Ops One, Rajdhani fonts** — James Grieshaber / Indian Type Foundry — SIL OFL 1.1 — 
+- **three.js engine** — three.js authors — MIT — 
